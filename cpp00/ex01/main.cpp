@@ -14,6 +14,8 @@ int main()
 
         if (cmd == "EXIT")
             break;
+        else if (cmd == "ADD")
+            pb.handleAdd();
     }
     return 0;
 }
