@@ -1,6 +1,5 @@
 NAME = phonebook
 
-SRCDIR = .
 SRCS = main.cpp Contact.cpp PhoneBook.cpp
 OBJS = $(SRCS:.cpp=.o)
 RM = rm -f

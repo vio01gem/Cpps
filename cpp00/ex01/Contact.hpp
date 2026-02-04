@@ -3,6 +3,9 @@
 
 #include <iostream>
 #include <string>
+#include <iomanip>
+#include <cctype>
+#include <limits>
 
 class Contact {
 private:
@@ -21,15 +24,11 @@ public:
     void setDarkestSecret(const std::string& s);
 
     //getting functions -> Reads values
-    //CHECKitten which wayis correct
-    //const std::string& getFirstName() const;
-    //or
-    //std::string getFirstName() const;
-    const std::string getFirstName() const;
-    const std::string getLastName() const;
-    const std::string getNickname() const;
-    const std::string getPhoneNumber() const;
-    const std::string getDarkestSecret() const;
+    std::string getFirstName() const;
+    std::string getLastName() const;
+    std::string getNickname() const;
+    std::string getPhoneNumber() const;
+    std::string getDarkestSecret() const;
 };
 
 #endif

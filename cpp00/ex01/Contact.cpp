@@ -18,18 +18,18 @@ void Contact::setDarkestSecret(const std::string& s) {
 }
 
 //getting functions
-const std::string Contact::getFirstName() const { 
+std::string Contact::getFirstName() const { 
     return _firstName; 
 }
-const std::string Contact::getLastName() const { 
+std::string Contact::getLastName() const { 
     return _lastName; 
 }
-const std::string Contact::getNickname() const { 
+std::string Contact::getNickname() const { 
     return _nickname;
 }
-const std::string Contact::getPhoneNumber() const { 
+std::string Contact::getPhoneNumber() const { 
     return _PhoneNumber; 
 }
-const std::string Contact::getDarkestSecret() const {
+std::string Contact::getDarkestSecret() const {
     return _DarkestSecret; 
 }

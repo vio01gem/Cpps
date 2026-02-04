@@ -11,11 +11,11 @@ private:
 
 public:
     PhoneBook();
-    void addContact(Contact c); // store contact 
-    Contact getContact(int index); // retrieve contact at index
-    int getContactCount() const; // how many contacts stored
-    void handleAdd(); // handle adding a new contact
-    void searchContacts(); // search and display contacts
+    void addContact(Contact c);
+    Contact getContact(int index) const;
+    int getContactCount() const;
+    void handleAdd();
+    void searchContacts();
 };
 
 #endif

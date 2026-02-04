@@ -1,8 +1,4 @@
 #include "PhoneBook.hpp"
-#include <iostream>
-#include <iomanip>
-#include <string>
-#include <cctype>
 
 // Constructor
 PhoneBook::PhoneBook()
@@ -19,7 +15,7 @@ void PhoneBook::addContact(Contact contact)
     _nextIndex = ((_nextIndex + 1) % 8);
 }
 
-Contact PhoneBook::getContact(int index)
+Contact PhoneBook::getContact(int index) const
 {
     return contacts[index];
 }
@@ -29,41 +25,28 @@ int PhoneBook::getContactCount() const
     return count;
 }
 
-void PhoneBook::handleAdd()
-{
-    Contact newContact;
+std::string getInput(const std::string& prompt) {
     std::string input;
 
     while (true) {
-        std::cout << "First Name: ";
+        std::cout << prompt;
         std::getline(std::cin, input);
+        if (std::cin.eof())
+            return "";
         if (!input.empty())
-            break;
+            return input;
         std::cout << "Error: Field Empty | Type N/A." << std::endl;
     }
-    newContact.setFirstName(input);
+}
 
+std::string getPhoneNumberInput(const std::string& prompt) {
+    std::string input;
     while (true) {
-        std::cout << "Last Name: ";
+        std::cout << prompt;
         std::getline(std::cin, input);
-        if (!input.empty())
-            break;
-        std::cout << "Error: Field Empty | Type N/A." << std::endl;
-    }
-    newContact.setLastName(input);
-
-    while (true) {
-        std::cout << "Nickname: ";
-        std::getline(std::cin, input);
-        if (!input.empty())
-            break;
-        std::cout << "Error: Field Empty | Type N/A." << std::endl;
-    }
-    newContact.setNickname(input);
-
-    while (true) {
-        std::cout << "Phone Number: ";
-        std::getline(std::cin, input);
+        if (std::cin.eof()) {
+            return ""; // Return empty string on EOF to signal exit
+        }
         if (input.empty()) {
             std::cout << "Error: Field Empty | Type N/A." << std::endl;
             continue;
@@ -83,18 +66,43 @@ void PhoneBook::handleAdd()
             std::cout << "Error: Digits only." << std::endl;
             continue;
         }
-        break;
+        return input;
     }
-    newContact.setPhoneNumber(input);
+}
 
-    while (true) {
-        std::cout << "Darkest Secret: ";
-        std::getline(std::cin, input);
-        if (!input.empty())
-            break;
-        std::cout << "Error: Field Empty | Type N/A." << std::endl;
+void PhoneBook::handleAdd()
+{
+    Contact newContact;
+
+    std::string firstName = getInput("First Name: ");
+    if(firstName.empty()){
+        return;
     }
-    newContact.setDarkestSecret(input);
+    newContact.setFirstName(firstName);
+
+    std::string lastName = getInput("Last Name: ");
+    if(lastName.empty()){
+        return;
+    }
+    newContact.setLastName(lastName);
+
+    std::string nickname = getInput("Nickname: ");
+    if(nickname.empty()){
+        return;
+    }
+    newContact.setNickname(nickname);  
+
+    std::string phoneNumber = getPhoneNumberInput("Phone Number: ");
+    if(phoneNumber.empty()){
+        return;
+    }
+    newContact.setPhoneNumber(phoneNumber);
+
+    std::string darkestSecret = getInput("Darkest Secret: ");
+    if(darkestSecret.empty()){
+        return;
+    }
+    newContact.setDarkestSecret(darkestSecret);
 
     addContact(newContact);
     std::cout << "Contact added successfully!" << std::endl;
@@ -103,7 +111,10 @@ void PhoneBook::handleAdd()
 void PhoneBook::searchContacts()
 {
     if (count == 0) {
-        std::cout << "PhoneBook is empty!" << std::endl;
+        std::cout << std::endl;
+        std::cout << "|     Index|First Name| Last Name|  Nickname|" << std::endl;
+        std::cout << "|----------|----------|----------|----------|" << std::endl;
+        std::cout << "\nPhoneBook is empty!\n" << std::endl;
         return;
     }
 
@@ -124,7 +135,7 @@ void PhoneBook::searchContacts()
         if (nickname.length() > 10)
             nickname = nickname.substr(0, 9) + ".";
 
-        std::cout << "|" << std::setw(10) << i << "|" 
+        std::cout << "|" << std::setw(10) << i+1 << "|" 
                   << std::setw(10) << firstName << "|" 
                   << std::setw(10) << lastName << "|" 
                   << std::setw(10) << nickname << "|" << std::endl;
@@ -132,25 +143,28 @@ void PhoneBook::searchContacts()
 
     int index;
     while (true) {
-        std::cout << std::endl << "Enter contact index: ";
+        std::cout << "\nEnter contact index: ";
+
         if (!(std::cin >> index)) {
-            std::cout << "Invalid input! Enter a number." << std::endl;
+            if (std::cin.eof())
+                return;
+
+            std::cout << "Invalid input! Enter a number.\n";
             std::cin.clear();
-            std::cin.ignore(10000, '\n'); //WHY: this function ignores up to 10000 characters or 
-        // until newline because if the user inputs invalid data (like letters), those characters
-        // remain in the input buffer. If we don't clear them, the next input attempt will fail 
-        // immediately because the invalid characters are still there.
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             continue;
         }
-        std::cin.ignore(10000, '\n');
-        if (index < 0 || index >= count) {
-            std::cout << "Invalid index! Try again." << std::endl;
+
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+        if (index < 1 || index > count) {
+            std::cout << "Invalid index! Try again.\n";
             continue;
         }
         break;
     }
 
-    Contact contact = getContact(index);
+    Contact contact = getContact(index - 1);
     std::cout << "\n~~~ Contact Details ~~~" << std::endl;
     std::cout << "First Name: " << contact.getFirstName() << std::endl;
     std::cout << "Last Name: " << contact.getLastName() << std::endl;
@@ -158,9 +172,3 @@ void PhoneBook::searchContacts()
     std::cout << "Phone Number: " << contact.getPhoneNumber() << std::endl;
     std::cout << "Darkest Secret: " << contact.getDarkestSecret() << std::endl;
 }
-
-
-//WHEN ASKS FOR INDEX AND CTRL +D IS PRESSED, THE PROGRAM KEEPS LOOPING INSTEAD OF EXITING
-//cHECK IF THE LIST IF PROPERLY STORING INDEX AND REPLACING OLDEST ONES WHEN MORE THAN 8 CONTACTS ARE ADDED
-//CHANGE INDEX COUNT FROM 1-8 INSTEAD OF 0-7 FOR USER FRIENDLINESS
-//HANDLEADD FUNCTION: IF USER ENTERS ONLY SPACES, IT ACCEPTS IT AS A VALID INPUT. JUST MAKE SURE
