@@ -10,7 +10,7 @@ private:
 public:
 	Zombie(std::string _name);
 	~Zombie();
-	void announce(void);
+	void announce(void) const;
 };
 
 Zombie* newZombie(std::string _name);
