@@ -12,10 +12,10 @@
 // → destroys it when function ends
 
 int main() {
-	Zombie* heapZombie = newZombie("Heapster"); // Create a new Zombie on the heap using the `newZombie` function and store its pointer in `heapZombie`.
+	Zombie* heapZombie = newZombie("Hombie"); // Create a new Zombie on the heap using the `newZombie` function and store its pointer in `heapZombie`.
 	heapZombie->announce(); // Call the `announce` method on the heap-allocated Zombie to print its announcement message.
 	delete heapZombie; // Deallocate the memory for the heap-allocated Zombie to prevent memory leaks. This will also call the destructor for the Zombie, printing a message that it is destructed.
 
-	randomChump("Stacky"); // Call the `randomChump` function with the name "Stacky". This will create a Zombie on the stack, announce it, and automatically destroy it when the function ends.
+	randomChump("Stombie"); // Call the `randomChump` function with the name "Stacky". This will create a Zombie on the stack, announce it, and automatically destroy it when the function ends.
 	return 0;
 }
