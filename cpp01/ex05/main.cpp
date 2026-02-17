@@ -3,6 +3,8 @@
 int main(void) {
     Harl harl;
     
+    std::cout << "Testing Harl's complaints:\n" << std::endl;
+    
     harl.complain("DEBUG");
     std::cout << std::endl;
     harl.complain("INFO");
@@ -10,6 +12,6 @@ int main(void) {
     harl.complain("WARNING");
     std::cout << std::endl;
     harl.complain("ERROR");
-    std::cout << std::endl;
+    
     return 0;
 }
