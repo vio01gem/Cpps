@@ -7,6 +7,7 @@ int main(int argc, char *argv[]) {
         std::cout << "Usage: " << argv[0] << " <level>" << std::endl;
         return 1;
     }
+
     Harl harl;
     harl.complain(argv[1]);
     

@@ -36,3 +36,8 @@ void Harl::complain(std::string level) {
         }
     }
 }
+
+//Note:
+// Because debug/info/warning/error are member functions
+// They needs an object to run
+// So, it is called - Pointer to member function
