@@ -1,5 +1,4 @@
 #include "HumanB.hpp"
-#include <iostream>
 
 // Constructor - simply initializes the _name with the name passed as argument and _weapon is initialized to NULL (no weapon)
 HumanB::HumanB(const std::string &name) : _name(name), _weapon(NULL) {}
