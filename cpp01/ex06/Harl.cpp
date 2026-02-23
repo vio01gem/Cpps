@@ -33,13 +33,10 @@ void Harl::complain(std::string level) {
     switch(index) {
         case 0:
             debug();
-            break;
         case 1:
             info();
-            break;
         case 2:
             warning();
-            break;
         case 3:
             error();
             break;
