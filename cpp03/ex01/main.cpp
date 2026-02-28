@@ -6,14 +6,14 @@
 /*   By: hajmoham <hajmoham@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/27 17:27:26 by hajmoham          #+#    #+#             */
-/*   Updated: 2026/02/27 17:28:55 by hajmoham         ###   ########.fr       */
+/*   Updated: 2026/02/28 14:08:45 by hajmoham         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ScavTrap.hpp"
+#include "FlagTrap.hpp"
 
 int main() {
-    ScavTrap Player("Player");
+    FlagTrap Player("Player");
     
     std::cout << std::endl << "Player HP: " << Player.getHitPoints() << ", Energy: " << Player.getEnergyPoints() << std::endl;
     Player.attack("Enemy");
@@ -33,7 +33,7 @@ int main() {
     std::cout << std::endl;
 
     // Test dead state
-    ScavTrap dead("Dead");
+    FlagTrap dead("Dead");
     dead.takeDamage(10);
     dead.attack("Enemy"); // Should fail - dead
     return 0;

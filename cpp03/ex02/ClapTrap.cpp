@@ -6,14 +6,13 @@
 /*   By: hajmoham <hajmoham@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/27 16:39:31 by hajmoham          #+#    #+#             */
-/*   Updated: 2026/02/27 16:39:32 by hajmoham         ###   ########.fr       */
+/*   Updated: 2026/02/27 17:15:22 by hajmoham         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ClapTrap.hpp"
 
-ClapTrap::ClapTrap()
-    : name("Default"), hitPoints(10), energyPoints(10), attackDamage(0) {
+ClapTrap::ClapTrap() : name("Default"), hitPoints(10), energyPoints(10), attackDamage(0) {
     std::cout << "ClapTrap " << name << " created." << std::endl;
 }
 
