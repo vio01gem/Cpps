@@ -6,7 +6,7 @@
 /*   By: hajmoham <hajmoham@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/27 17:14:44 by hajmoham          #+#    #+#             */
-/*   Updated: 2026/02/28 13:49:29 by hajmoham         ###   ########.fr       */
+/*   Updated: 2026/02/27 17:23:31 by hajmoham         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,12 +27,12 @@ ScavTrap::ScavTrap(const std::string &name) : ClapTrap(name) {
 }
 
 ScavTrap::ScavTrap(const ScavTrap &copy) : ClapTrap(copy) {
-    std::cout << "ScavTrap " << name << " copied." << std::endl;
+    std::cout << "ScavTrap " << name << " copy constructed." << std::endl;
 }
 
 ScavTrap &ScavTrap::operator=(const ScavTrap &copy) {
     ClapTrap::operator=(copy);
-    std::cout << "ScavTrap " << name << " assigned." << std::endl;
+    std::cout << "ScavTrap " << name << " copy assigned." << std::endl;
     return *this;
 }
 

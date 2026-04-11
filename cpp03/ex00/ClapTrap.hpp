@@ -1,14 +1,14 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   ClapTrap.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hajmoham <hajmoham@student.42.fr>          +#+  +:+       +#+        */
+/*   By: hajmoham <hajmoham@student.42abudhabi.a    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/27 16:39:47 by hajmoham          #+#    #+#             */
-/*   Updated: 2026/02/27 16:39:48 by hajmoham         ###   ########.fr       */
+/*   Updated: 2026/04/11 16:54:44 by hajmoham         ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #ifndef CLAPTRAP_HPP
 #define CLAPTRAP_HPP
@@ -20,7 +20,7 @@ class ClapTrap {
     private:
         std::string name;
         unsigned int hitPoints;
-        unsigned int energyPoints;
+        unsigned int energyPoints; 
         unsigned int attackDamage;
     
     public:
