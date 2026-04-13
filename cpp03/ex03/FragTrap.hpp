@@ -1,34 +1,34 @@
 /******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   FlagTrap.hpp                                       :+:      :+:    :+:   */
+/*   FragTrap.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hajmoham <hajmoham@student.42abudhabi.a    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 13:40:28 by hajmoham          #+#    #+#             */
-/*   Updated: 2026/04/12 20:16:23 by hajmoham         ###   ########.fr       */
+/*   Updated: 2026/04/13 14:07:55 by hajmoham         ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
-#ifndef FLAGTRAP_HPP
-#define FLAGTRAP_HPP
+#ifndef FRAGTRAP_HPP
+#define FRAGTRAP_HPP
 
 #include "ClapTrap.hpp"
 
 /*
 Virtual Inheritance: 
-    FlagTrap and ScavTrap both inherit from ClapTrap, 
+    FragTrap and ScavTrap both inherit from ClapTrap, 
     so we use virtual inheritance to ensure that when DiamondTrap inherits from both, 
     it only has one instance of ClapTrap.
 */
 
-class FlagTrap : virtual public ClapTrap {
+class FragTrap : virtual public ClapTrap {
     public:
-        FlagTrap();
-        FlagTrap(const std::string &name);
-        FlagTrap(const FlagTrap &copy);
-        FlagTrap &operator=(const FlagTrap &copy);
-        ~FlagTrap();
+        FragTrap();
+        FragTrap(const std::string &name);
+        FragTrap(const FragTrap &copy);
+        FragTrap &operator=(const FragTrap &copy);
+        ~FragTrap();
         void attack(const std::string &target);
         void highFivesGuys(void);
 };

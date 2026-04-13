@@ -6,17 +6,17 @@
 /*   By: hajmoham <hajmoham@student.42abudhabi.a    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 00:00:00 by hajmoham          #+#    #+#             */
-/*   Updated: 2026/04/12 19:20:55 by hajmoham         ###   ########.fr       */
+/*   Updated: 2026/04/13 14:00:36 by hajmoham         ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
 #ifndef DIAMONDTRAP_HPP
 #define DIAMONDTRAP_HPP
 
-#include "FlagTrap.hpp"
+#include "FragTrap.hpp"
 #include "ScavTrap.hpp"
 
-class DiamondTrap : public FlagTrap, public ScavTrap {
+class DiamondTrap : public FragTrap, public ScavTrap {
     private:
         std::string name;
 

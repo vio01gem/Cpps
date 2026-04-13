@@ -6,7 +6,7 @@
 /*   By: hajmoham <hajmoham@student.42abudhabi.a    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/27 17:14:41 by hajmoham          #+#    #+#             */
-/*   Updated: 2026/04/12 20:16:36 by hajmoham         ###   ########.fr       */
+/*   Updated: 2026/04/13 14:00:36 by hajmoham         ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -17,7 +17,7 @@
 
 /*
 Virtual Inheritance: 
-    FlagTrap and ScavTrap both inherit from ClapTrap, 
+    FragTrap and ScavTrap both inherit from ClapTrap, 
     so we use virtual inheritance to ensure that when DiamondTrap inherits from both, 
     it only has one instance of ClapTrap.
 */

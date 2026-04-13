@@ -6,7 +6,7 @@
 /*   By: hajmoham <hajmoham@student.42abudhabi.a    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 00:00:00 by hajmoham          #+#    #+#             */
-/*   Updated: 2026/04/12 20:34:50 by hajmoham         ###   ########.fr       */
+/*   Updated: 2026/04/13 14:00:36 by hajmoham         ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -14,29 +14,29 @@
 
 /*
 Short DiamondTrap Implementation Notes:
-- DiamondTrap inherits from both FlagTrap and ScavTrap, which both inherit from ClapTrap using virtual inheritance.
+- DiamondTrap inherits from both FragTrap and ScavTrap, which both inherit from ClapTrap using virtual inheritance.
 - DiamondTrap has its own 'name' attribute, and also uses ClapTrap's name with a "_clap_name" suffix.
 - The constructor initializes the ClapTrap part with the name + "_clap_name", and sets the stats according to the problem statement.
 - The attack() function is overridden to use ScavTrap's version, which costs 1 energy and has the appropriate message.
 */
 
-DiamondTrap::DiamondTrap() : ClapTrap("Default_DiamondTrap_clap_name"), FlagTrap("Default_DiamondTrap"), 
+DiamondTrap::DiamondTrap() : ClapTrap("Default_DiamondTrap_clap_name"), FragTrap("Default_DiamondTrap"), 
                              ScavTrap("Default_DiamondTrap"), name("Default_DiamondTrap") {
-    hitPoints = 100;        // from FlagTrap
+    hitPoints = 100;        // from FragTrap
     energyPoints = 50;      // from ScavTrap
-    attackDamage = 30;      // from FlagTrap
+    attackDamage = 30;      // from FragTrap
     std::cout << "DiamondTrap " << name << " constructed." << std::endl;
 }
 
-DiamondTrap::DiamondTrap(const std::string &name) : ClapTrap(name + "_clap_name"), FlagTrap(name), 
+DiamondTrap::DiamondTrap(const std::string &name) : ClapTrap(name + "_clap_name"), FragTrap(name), 
                                                     ScavTrap(name), name(name) {
-    hitPoints = 100;        // from FlagTrap
+    hitPoints = 100;        // from FragTrap
     energyPoints = 50;      // from ScavTrap
-    attackDamage = 30;      // from FlagTrap
+    attackDamage = 30;      // from FragTrap
     std::cout << "DiamondTrap " << name << " constructed." << std::endl;
 }
 
-DiamondTrap::DiamondTrap(const DiamondTrap &copy) : ClapTrap(copy), FlagTrap(copy), ScavTrap(copy), 
+DiamondTrap::DiamondTrap(const DiamondTrap &copy) : ClapTrap(copy), FragTrap(copy), ScavTrap(copy), 
                                                     name(copy.name) {
     std::cout << "DiamondTrap " << name << " copy constructed." << std::endl;
 }

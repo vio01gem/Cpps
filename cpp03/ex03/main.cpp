@@ -6,7 +6,7 @@
 /*   By: hajmoham <hajmoham@student.42abudhabi.a    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/12 00:00:00 by hajmoham          #+#    #+#             */
-/*   Updated: 2026/04/12 19:13:19 by hajmoham         ###   ########.fr       */
+/*   Updated: 2026/04/13 14:00:36 by hajmoham         ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -20,12 +20,12 @@
  *   - Private 'name' attribute (the DiamondTrap's own name)
  *   - ClapTrap::name (the base name with "_clap_name" suffix)
  *
- * Inherited from both FlagTrap AND ScavTrap:
+ * Inherited from both FragTrap AND ScavTrap:
  * attack()              -> ScavTrap version (costs 1 energy)
  * takeDamage()          -> Reduces HP (no cost)
  * beRepaired()          -> Costs 1 energy, adds HP
  * guardGate()           -> ScavTrap special ability (Gate keeper mode)
- * highFivesGuys()       -> FlagTrap special ability (high fives!)
+ * highFivesGuys()       -> FragTrap special ability (high fives!)
  * whoAmI()              -> DiamondTrap unique function (displays both names)
  *
  * Virtual inheritance ensures ClapTrap is created ONCE, not twice!
@@ -55,7 +55,7 @@ int main() {
 
     std::cout << std::endl << "=== INHERITED SPECIAL ABILITIES ===" << std::endl;
     hybrid.guardGate();      // ScavTrap ability
-    hybrid.highFivesGuys();  // FlagTrap ability
+    hybrid.highFivesGuys();  // FragTrap ability
     hybrid.whoAmI();         // DiamondTrap unique abilty
 
     std::cout << std::endl << "=== DRAIN ALL ENERGY ===" << std::endl;

@@ -6,27 +6,27 @@
 /*   By: hajmoham <hajmoham@student.42abudhabi.a    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/27 17:27:26 by hajmoham          #+#    #+#             */
-/*   Updated: 2026/04/11 22:33:07 by hajmoham         ###   ########.fr       */
+/*   Updated: 2026/04/13 14:00:36 by hajmoham         ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
-#include "FlagTrap.hpp"
+#include "FragTrap.hpp"
 
 /*
- * HOW FLAGTRAP WORKS (ex02):
+ * HOW FragTrap WORKS (ex02):
  * ---------------------------
  * Initial Stats: 100 HP, 100 Energy, 30 Attack Damage
  *
  * attack()        -> Costs 1 energy (needs HP > 0 and Energy > 0)
  * takeDamage()    -> Reduces HP by amount (no energy cost)
  * beRepaired()    -> Costs 1 energy, adds amount to HP
- * highFivesGuys() -> FlagTrap unique ability
+ * highFivesGuys() -> FragTrap unique ability
  *
  * Key difference from ex01:
- * FlagTrap has higher Energy and Attack Damage, and can request high fives.
+ * FragTrap has higher Energy and Attack Damage, and can request high fives.
  */
 
-static void printStatus(const FlagTrap &robot) {
+static void printStatus(const FragTrap &robot) {
     std::cout << robot.getName()
               << " | HP: " << robot.getHitPoints()
               << " | Energy: " << robot.getEnergyPoints()
@@ -35,7 +35,7 @@ static void printStatus(const FlagTrap &robot) {
 }
 
 int main() {
-    FlagTrap player("Player");
+    FragTrap player("Player");
 
     // Initial status
     printStatus(player);
@@ -46,7 +46,7 @@ int main() {
     player.beRepaired(20);
     printStatus(player);
 
-    std::cout << std::endl << "FlagTrap special ability:" << std::endl;
+    std::cout << std::endl << "FragTrap special ability:" << std::endl;
     player.highFivesGuys();
 
     // Drain energy
@@ -61,7 +61,7 @@ int main() {
     player.attack("Enemy");      // should fail (0 energy)
     player.beRepaired(10);        // should fail (0 energy)
 
-    // Destroy FlagTrap and try again
+    // Destroy FragTrap and try again
     player.takeDamage(200);       // HP goes to 0
     player.attack("Enemy");      // should fail (dead)
     player.highFivesGuys();       // current implementation still prints message
@@ -72,4 +72,4 @@ int main() {
 
 //Main differences from ex01 to ex02:
 //Ex01: Attack Damage is 20, Energy is 50, and ScavTrap has guardGate().
-//Ex02: Attack Damage is 30, Energy is 100, and FlagTrap has highFivesGuys().
+//Ex02: Attack Damage is 30, Energy is 100, and FragTrap has highFivesGuys().
