@@ -34,7 +34,8 @@ class Bureaucrat
 			virtual const char* what() const throw();
 		};
 };
-std::ostream& operator<<(std::ostream& out, const Bureaucrat& bureaucrat); // we need to OVERLOAD operators so that it can be used to print our objects in a user-friendly way. 
+std::ostream& operator<<(std::ostream& out, const Bureaucrat& bureaucrat); 
+// we need to OVERLOAD operators so that it can be used to print our objects in a user-friendly way. 
 //This function is called operator<< It takes:
 	// - an output stream (out) like std::cout
 	// - a Bureaucrat to print
