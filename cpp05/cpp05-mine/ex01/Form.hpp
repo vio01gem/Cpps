@@ -17,6 +17,7 @@ class Form
 
 
 	public:
+		Form(); // Default constructor - needed for Orthodox Canonical Form.
         Form(const std::string& name, int signGrade, int execGrade);
 		Form(const Form& copy);
 		Form& operator=(const Form& copy);

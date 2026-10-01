@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sed -i 's/in a user-friendly way/in a readable way/' ex0*/Bureaucrat.hpp && grep -n friend ex0*/* || echo \"no 'friend' anywhere\")"
+    ],
+    "additionalDirectories": [
+      "/home/hajmoham/Desktop/CPPs/Cpps/cpp05/cpp05-mine/ex0*"
+    ]
+  }
+}

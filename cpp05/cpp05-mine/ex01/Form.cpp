@@ -1,6 +1,13 @@
 #include "Form.hpp"
 #include "Bureaucrat.hpp"
 
+// Default constructor : lowest grades (150), so it's always valid.
+Form::Form()
+    : _name("Default"),
+      _isSigned(false),
+      _signGrade(150),
+      _execGrade(150) {}
+
 // Constructor
 Form::Form(const std::string& name, int signGrade, int execGrade) 
     : _name(name), 

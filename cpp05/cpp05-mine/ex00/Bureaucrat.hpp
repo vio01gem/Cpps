@@ -12,6 +12,7 @@ class Bureaucrat
 		int					_grade;
 
 	public:
+		Bureaucrat(); // Default constructor - needed for Orthodox Canonical Form.
         Bureaucrat(const std::string& name, int grade); 
 		Bureaucrat(const Bureaucrat& copy);
 		Bureaucrat& operator=(const Bureaucrat& copy);
@@ -35,7 +36,7 @@ class Bureaucrat
 		};
 };
 std::ostream& operator<<(std::ostream& out, const Bureaucrat& bureaucrat); 
-// we need to OVERLOAD operators so that it can be used to print our objects in a user-friendly way. 
+// we need to OVERLOAD operators so that it can be used to print our objects in a readable way. 
 //This function is called operator<< It takes:
 	// - an output stream (out) like std::cout
 	// - a Bureaucrat to print
