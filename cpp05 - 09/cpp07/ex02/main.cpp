@@ -1,16 +1,12 @@
 #include "Array.hpp"
-#include <iostream>
-#include <string>
-#include <cstdlib>
-#include <ctime>
 
-// Small helper to print a whole Array of any type.
+// Prints a whole Array of any type.
 template <typename T>
 void	printArray(const std::string& name, const Array<T>& array)
 {
     std::cout << name << " (size " << array.size() << "): ";
     for (unsigned int i = 0; i < array.size(); i++)
-        std::cout << "[" << array[i] << "] ";   // array is const -> uses the CONST operator[]
+        std::cout << "[" << array[i] << "] ";   // const array -> const operator[]
     std::cout << std::endl;
 }
 
@@ -18,7 +14,7 @@ int main()
 {
     std::cout << "========== Subject Tip: new int() ==========\n";
     {
-        int*    a = new int();   // the () -> value is 0, not garbage
+        int*    a = new int();   // () -> 0, not garbage
 
         std::cout << "*a = " << *a << std::endl;
         delete a;
@@ -45,13 +41,13 @@ int main()
         Array<int>          numbers(5);
         Array<std::string>  words(3);
 
-        printArray("numbers", numbers);     // all 0
-        printArray("words  ", words);       // all "" (empty strings)
+        printArray("numbers", numbers);
+        printArray("words  ", words);
 
         for (unsigned int i = 0; i < numbers.size(); i++)
-            numbers[i] = (i + 1) * 10;      // non-const operator[] -> we can WRITE
+            numbers[i] = (i + 1) * 10;
         words[0] = "Hello";
-        words[1] = "Violet";
+        words[1] = "hajmoham";
         words[2] = "42";
 
         printArray("numbers", numbers);
@@ -69,31 +65,31 @@ int main()
 
         Array<int>  copy(original);
 
-        copy[0] = 100;          // change the COPY...
-        original[2] = 300;      // ...and the ORIGINAL
+        copy[0] = 100;
+        original[2] = 300;
 
-        printArray("original", original);   // 1 2 300  -> not affected by copy
-        printArray("copy    ", copy);       // 100 2 3  -> not affected by original
+        printArray("original", original);   // 1 2 300
+        printArray("copy    ", copy);       // 100 2 3
     }
 
 
     std::cout << "\n========== Assignment Operator (deep copy) ==========\n";
     {
         Array<int>  a(2);
-        Array<int>  b(5);   // different size on purpose
+        Array<int>  b(5);
 
         a[0] = 7;
         a[1] = 8;
 
-        b = a;              // b throws away its 5 elements and becomes a copy of a
+        b = a;              // b drops its 5 elements, becomes a copy of a
         b[0] = 70;
 
         printArray("a", a);    // 7 8
         printArray("b", b);    // 70 8  (size 2 now)
 
-        Array<int>& sameB = b;  // another name for b (writing "b = b" directly makes the compiler warn)
+        Array<int>& sameB = b;  // "b = b" directly -> compiler warning
 
-        b = sameB;              // self-assignment -> the "this != &copy" check must protect us
+        b = sameB;              // self-assignment, protected by this != &copy
         printArray("b after b = b", b);
     }
 
@@ -131,7 +127,7 @@ int main()
         const Array<int>    frozen(2);
 
         std::cout << "frozen[0] = " << frozen[0] << std::endl;
-        // frozen[0] = 5;   <- would NOT compile: the const operator[] returns const T&
+        // frozen[0] = 5;   <- would NOT compile (const)
         std::cout << "frozen[9] -> should throw" << std::endl;
         std::cout << frozen[9] << std::endl;
     }
@@ -145,7 +141,7 @@ int main()
     {
         const unsigned int  MAX = 750;
         Array<int>          numbers(MAX);
-        int*                mirror = new int[MAX];  // a normal C++ array with the same values
+        int*                mirror = new int[MAX];  // normal array, same values
 
         std::srand(std::time(NULL));
         for (unsigned int i = 0; i < MAX; i++)

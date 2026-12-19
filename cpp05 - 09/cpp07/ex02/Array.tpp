@@ -1,17 +1,12 @@
 #ifndef ARRAY_TPP
 #define ARRAY_TPP
 
-// Every function starts with "template <typename T>" and "Array<T>::",
-// because each one belongs to the template, not to one specific type.
-
-// Default constructor: empty array.
-// Subject: "preventive allocation is forbidden" -> we allocate NOTHING here.
+// Empty array, no allocation (preventive allocation is forbidden).
 template <typename T>
 Array<T>::Array()
     : _elements(NULL), _size(0) {}
 
-// Constructor with n: new T[n]() -> the () at the end = "initialize by default".
-// For int that means 0 (without the () they would be random garbage).
+// new T[n]() -> the () default-initializes (int -> 0, not garbage).
 template <typename T>
 Array<T>::Array(unsigned int n)
     : _elements(NULL), _size(n)
@@ -20,9 +15,7 @@ Array<T>::Array(unsigned int n)
         _elements = new T[n]();
 }
 
-// Copy constructor: NEW memory, then copy each value one by one (deep copy).
-// If we only copied the pointer, both arrays would share the same memory
-// -> changing one would change the other, and delete[] would run twice.
+// Deep copy: new memory + copy each value (copying only the pointer = shared memory, double delete[]).
 template <typename T>
 Array<T>::Array(const Array& copy)
     : _elements(NULL), _size(copy._size)
@@ -35,10 +28,7 @@ Array<T>::Array(const Array& copy)
     }
 }
 
-// Assignment operator: deep copy into an array that ALREADY exists.
-//  1. protect against  a = a;
-//  2. build the new memory FIRST (if new throws, our old array is still OK)
-//  3. only then delete the old memory and take the new one
+// Deep copy: skip a = a, build new memory first, then delete the old one.
 template <typename T>
 Array<T>& Array<T>::operator=(const Array& copy)
 {
@@ -59,15 +49,14 @@ Array<T>& Array<T>::operator=(const Array& copy)
     return *this;
 }
 
-// Destructor: new[] -> delete[]. (delete[] on NULL is safe, it does nothing.)
+// new[] -> delete[] (safe on NULL).
 template <typename T>
 Array<T>::~Array()
 {
     delete[] _elements;
 }
 
-// operator[]: check the index BEFORE touching memory.
-// index is unsigned -> a[-1] becomes a HUGE number -> also caught by ">= _size".
+// Check index before touching memory. a[-1] -> huge unsigned -> also caught.
 template <typename T>
 T& Array<T>::operator[](unsigned int index)
 {
@@ -76,7 +65,7 @@ T& Array<T>::operator[](unsigned int index)
     return _elements[index];
 }
 
-// Same thing, for const arrays (read-only).
+// Same, for const arrays.
 template <typename T>
 const T& Array<T>::operator[](unsigned int index) const
 {
@@ -91,7 +80,6 @@ unsigned int Array<T>::size() const
     return _size;
 }
 
-// Exception what() method
 template <typename T>
 const char* Array<T>::OutOfBoundsException::what() const throw()
 {

@@ -1,25 +1,22 @@
 #include "iter.hpp"
-#include <iostream>
-#include <string>
-#include <cctype> // std::toupper
 
 // ---------- Functions we will pass to iter ----------
 
-// Function TEMPLATE, takes a CONST reference -> only reads. Works for any type that can be printed.
+// Template, const reference -> only reads.
 template <typename T>
 void	printElement(const T& element)
 {
     std::cout << "[" << element << "] ";
 }
 
-// Function TEMPLATE, takes a NON-const reference -> changes the element.
+// Template, non-const reference -> changes the element.
 template <typename T>
 void	doubleIt(T& element)
 {
     element = element * 2;
 }
 
-// Normal (non-template) function, non-const reference.
+// Normal function, non-const reference.
 void	toUpper(std::string& word)
 {
     for (size_t i = 0; i < word.length(); i++)
@@ -33,10 +30,10 @@ int main()
         int numbers[] = {1, 2, 3, 4, 5};
 
         std::cout << "Before   : ";
-        ::iter(numbers, 5, printElement<int>);    // instantiated function template (subject asks for this)
+        ::iter(numbers, 5, printElement<int>);    // instantiated function template
         std::cout << std::endl;
 
-        ::iter(numbers, 5, doubleIt<int>);        // non-const: changes the real array
+        ::iter(numbers, 5, doubleIt<int>);        // changes the real array
 
         std::cout << "Doubled  : ";
         ::iter(numbers, 5, printElement<int>);
@@ -46,7 +43,7 @@ int main()
 
     std::cout << "\n========== std::string Array: Template + Normal Function ==========\n";
     {
-        std::string words[] = {"hello", "world", "violet", "42"};
+        std::string words[] = {"hello", "world", "hajmoham", "42"};
 
         std::cout << "Before   : ";
         ::iter(words, 4, printElement<std::string>);
@@ -64,12 +61,11 @@ int main()
     {
         const double prices[] = {1.5, 2.25, 9.99};
 
-        // T becomes "const double" -> only a const-reference function is accepted.
         std::cout << "prices   : ";
         ::iter(prices, 3, printElement<double>);
         std::cout << std::endl;
 
-        // ::iter(prices, 3, doubleIt<double>);   <- would NOT compile: can't modify a const array.
+        // ::iter(prices, 3, doubleIt<double>);   <- would NOT compile (const array)
     }
 
 
@@ -78,17 +74,17 @@ int main()
         int numbers[] = {7, 8, 9};
 
         std::cout << "length 0 : ";
-        ::iter(numbers, 0, printElement<int>);    // loop never runs -> prints nothing
+        ::iter(numbers, 0, printElement<int>);
         std::cout << "(nothing printed)" << std::endl;
 
         std::cout << "length 1 : ";
-        ::iter(numbers, 1, printElement<int>);    // only the first element
+        ::iter(numbers, 1, printElement<int>);
         std::cout << std::endl;
 
         int* nothing = NULL;
 
         std::cout << "NULL     : ";
-        ::iter(nothing, 3, printElement<int>);    // protected by the NULL check -> no crash
+        ::iter(nothing, 3, printElement<int>);
         std::cout << "(no crash)" << std::endl;
     }
 

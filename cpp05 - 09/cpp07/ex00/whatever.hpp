@@ -1,20 +1,12 @@
 #ifndef WHATEVER_HPP
 #define WHATEVER_HPP
 
-/*
-    Function templates = ONE recipe, the compiler writes a version for each type you use.
+#include <iostream>
+#include <string>
 
-        ::swap(a, b)  with int          -> compiler creates swap<int>
-        ::swap(c, d)  with std::string  -> compiler creates swap<std::string>
+// Templates must be in the header: the compiler needs the full code to build each type's version.
 
-    Subject: templates must be written in the HEADER.
-    Why? The compiler needs to SEE the full recipe at the moment you call it,
-         to build the version for your type. A .cpp file would be too late.
-
-    Rule for both a and b: same type T, and T must support < and >.
-*/
-
-// swap: exchanges the two values. Takes REFERENCES (&) so it changes the real variables, not copies.
+// Swaps a and b (references -> changes the real variables).
 template <typename T>
 void	swap(T& a, T& b)
 {
@@ -24,8 +16,7 @@ void	swap(T& a, T& b)
     b = tmp;
 }
 
-// min: the smallest one. If equal -> returns the SECOND (b), like the subject asks.
-// "a < b" is false when they are equal -> we land on b.
+// Returns the smallest. Equal -> returns b (the second).
 template <typename T>
 const T&	min(const T& a, const T& b)
 {
@@ -34,8 +25,7 @@ const T&	min(const T& a, const T& b)
     return b;
 }
 
-// max: the greatest one. If equal -> returns the SECOND (b), like the subject asks.
-// "a > b" is false when they are equal -> we land on b.
+// Returns the greatest. Equal -> returns b (the second).
 template <typename T>
 const T&	max(const T& a, const T& b)
 {

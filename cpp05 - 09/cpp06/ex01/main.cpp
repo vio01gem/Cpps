@@ -13,7 +13,7 @@ int main()
     Data    student;
 
     student.id = 42;
-    student.name = "Violet";
+    student.name = "hajmoham";
     student.score = 125.5;
 
     Data*   original = &student;

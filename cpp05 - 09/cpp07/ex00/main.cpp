@@ -1,12 +1,6 @@
 #include "whatever.hpp"
-#include <iostream>
-#include <string>
 
-/*
-    Why "::swap" and not just "swap"?
-    "::" = use the one from the GLOBAL scope = OUR template.
-    Without it, the compiler could pick std::swap / std::min / std::max instead.
-*/
+// "::swap" = use OUR global template, not std::swap / std::min / std::max.
 
 int main( void )
 {
@@ -36,22 +30,21 @@ int main( void )
         double  y = -1.5;
 
         ::swap(x, y);
-        std::cout << "x = " << x << ", y = " << y << std::endl;    // x = -1.5, y = 4.2
-        std::cout << "min(x, y) = " << ::min(x, y) << std::endl;   // -1.5
-        std::cout << "max(x, y) = " << ::max(x, y) << std::endl;   // 4.2
+        std::cout << "x = " << x << ", y = " << y << std::endl;
+        std::cout << "min(x, y) = " << ::min(x, y) << std::endl;
+        std::cout << "max(x, y) = " << ::max(x, y) << std::endl;
 
         char    p = 'z';
         char    q = 'a';
 
-        std::cout << "min('z', 'a') = " << ::min(p, q) << std::endl;  // 'a' comes first in ASCII
+        std::cout << "min('z', 'a') = " << ::min(p, q) << std::endl;
         std::cout << "max('z', 'a') = " << ::max(p, q) << std::endl;
     }
 
 
     std::cout << "\n========== Equal Values -> Must Return the SECOND One ==========\n";
     {
-        // Both are 42, so we can't see the difference by VALUE.
-        // We compare ADDRESSES: the returned reference must be "second" itself.
+        // Same value, so we compare ADDRESSES to see which one is returned.
         int first = 42;
         int second = 42;
 
